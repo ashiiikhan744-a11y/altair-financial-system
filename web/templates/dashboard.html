@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="page-title">Dashboard</h1>
+
+<!-- Summary cards showing totals at a glance -->
+<div class="cards">
+  <div class="card">
+    <div class="card-label">Total Records</div>
+    <div class="card-value">{{ total_count }}</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Total Amount</div>
+    <div class="card-value">${{ "%.2f"|format(total_amount) }}</div>
+  </div>
+</div>
+
+<!-- Table showing the 10 most recently loaded rows -->
+<h2 class="section-title">Recently Loaded Records</h2>
+
+{% if recent %}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Description</th>
+      <th>Amount</th>
+      <th>Category</th>
+      <th>Status</th>
+      <th>Loaded At</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in recent %}
+    <tr>
+      <td>{{ row[0] }}</td>
+      <td>{{ row[1] }}</td>
+      <td>${{ "%.2f"|format(row[2] or 0) }}</td>
+      <td>{{ row[3] }}</td>
+      <td><span class="badge">{{ row[4] }}</span></td>
+      <td class="muted">{{ row[5] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <!-- Shown when the database has no data yet -->
+  <p class="empty-msg">No records yet. Run the scheduler to load data from email.</p>
+{% endif %}
+
+{% endblock %}

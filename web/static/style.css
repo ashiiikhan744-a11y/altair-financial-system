@@ -1,0 +1,220 @@
+/* =============================================================
+   style.css
+   Styling for the Altair Financial Ops dashboard.
+   Professional blue and white colour scheme.
+   ============================================================= */
+
+/* Remove default browser spacing from all elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Navigation Bar ─────────────────────────────────────────── */
+.navbar {
+  background-color: #1a3c6e;
+  color: white;
+  padding: 14px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.nav-links a {
+  color: #cde;
+  text-decoration: none;
+  margin-left: 24px;
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+/* ── Main Content Area ───────────────────────────────────────── */
+.container {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 24px;
+  flex: 1;
+}
+
+.page-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a3c6e;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #444;
+  margin: 32px 0 14px;
+}
+
+/* ── Summary Cards ───────────────────────────────────────────── */
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 24px 32px;
+  min-width: 190px;
+  flex: 1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  border-left: 5px solid #1a3c6e;
+}
+
+.card-label {
+  font-size: 0.82rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.card-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a3c6e;
+}
+
+/* ── Data Table ──────────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.data-table thead {
+  background-color: #1a3c6e;
+  color: white;
+}
+
+.data-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.83rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.data-table td {
+  padding: 11px 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.92rem;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background-color: #f8f9fb;
+}
+
+.data-table tbody tr:hover {
+  background-color: #eef3ff;
+}
+
+/* Status badge pill */
+.badge {
+  background-color: #e8f0fe;
+  color: #1a3c6e;
+  border-radius: 12px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Lighter colour for timestamp column */
+.muted {
+  color: #999;
+  font-size: 0.82rem;
+}
+
+/* ── Search Bar ──────────────────────────────────────────────── */
+.search-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.search-input {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  width: 300px;
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: #1a3c6e;
+}
+
+.search-btn {
+  padding: 10px 20px;
+  background-color: #1a3c6e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background-color: #254f91;
+}
+
+.clear-btn {
+  color: #888;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+/* ── Helper Text ─────────────────────────────────────────────── */
+.result-count {
+  font-size: 0.88rem;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.empty-msg {
+  color: #999;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.8rem;
+  color: #aaa;
+  background: white;
+  border-top: 1px solid #eee;
+  margin-top: 40px;
+}

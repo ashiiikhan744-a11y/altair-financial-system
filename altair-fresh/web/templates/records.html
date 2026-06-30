@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="page-title">All Records</h1>
+
+<!-- Search bar to filter records by description keyword -->
+<form class="search-form" method="GET" action="/records">
+  <input
+    class="search-input"
+    type="text"
+    name="q"
+    value="{{ search }}"
+    placeholder="Search by description..."
+  />
+  <button class="search-btn" type="submit">Search</button>
+  {% if search %}
+    <a class="clear-btn" href="/records">Clear</a>
+  {% endif %}
+</form>
+
+<!-- Result count line -->
+<p class="result-count">
+  {% if search %}
+    {{ rows|length }} result(s) for "<strong>{{ search }}</strong>"
+  {% else %}
+    {{ rows|length }} total record(s)
+  {% endif %}
+</p>
+
+{% if rows %}
+<table class="data-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Description</th>
+      <th>Amount</th>
+      <th>Category</th>
+      <th>Status</th>
+      <th>Loaded At</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row[0] }}</td>
+      <td>{{ row[1] }}</td>
+      <td>${{ "%.2f"|format(row[2] or 0) }}</td>
+      <td>{{ row[3] }}</td>
+      <td><span class="badge">{{ row[4] }}</span></td>
+      <td class="muted">{{ row[5] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p class="empty-msg">No records found.</p>
+{% endif %}
+
+{% endblock %}
